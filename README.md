@@ -15,7 +15,7 @@ python3 -m http.server 8080
 python3 scripts/validate_site.py
 ```
 
-Open `http://localhost:8080/`. Before deployment, replace `SUPPORT_EMAIL_REQUIRED` and `PUBLISHER_NAME_REQUIRED` with verified release facts, then run the validator again.
+Open `http://localhost:8080/`. The verified support/privacy contact is `dylan120liu@gmail.com`, and the copyright notice is `© 2026 Dylan Liu`. Run the validator again whenever either release fact changes.
 
 ## Deploy
 

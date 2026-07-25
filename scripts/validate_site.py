@@ -5,7 +5,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = [ROOT / "index.html", ROOT / "privacy/index.html", ROOT / "support/index.html"]
-BLOCKING_PLACEHOLDERS = ("SUPPORT_EMAIL_REQUIRED", "PUBLISHER_NAME_REQUIRED")
+EXPECTED_EMAIL = "dylan120liu@gmail.com"
+EXPECTED_PUBLISHER = "Dylan Liu"
+EXPECTED_COPYRIGHT = "© 2026 Dylan Liu"
 
 
 class PageParser(HTMLParser):
@@ -53,9 +55,17 @@ for page in HTML_FILES:
             errors.append(f"{page.relative_to(ROOT)}: broken local link {href}")
 
 all_text = "\n".join(path.read_text(encoding="utf-8") for path in HTML_FILES if path.exists())
-present_placeholders = [value for value in BLOCKING_PLACEHOLDERS if value in all_text]
-if present_placeholders:
-    errors.append("publishing blocked by unresolved placeholders: " + ", ".join(present_placeholders))
+privacy_text = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+support_text = (ROOT / "support/index.html").read_text(encoding="utf-8")
+home_text = (ROOT / "index.html").read_text(encoding="utf-8")
+if EXPECTED_EMAIL not in privacy_text or EXPECTED_EMAIL not in support_text:
+    errors.append(f"privacy and support pages must contain verified contact {EXPECTED_EMAIL}")
+if EXPECTED_PUBLISHER not in privacy_text:
+    errors.append(f"privacy page must contain verified publisher {EXPECTED_PUBLISHER}")
+if EXPECTED_COPYRIGHT not in home_text:
+    errors.append(f"home page must contain copyright notice {EXPECTED_COPYRIGHT}")
+if "_REQUIRED" in all_text:
+    errors.append("publishing blocked by unresolved required-value placeholder")
 if "Restore Purchases" not in (ROOT / "support/index.html").read_text(encoding="utf-8"):
     errors.append("support page is missing Restore Purchases guidance")
 if "do not collect personal data" not in (ROOT / "privacy/index.html").read_text(encoding="utf-8"):
