@@ -2,7 +2,7 @@
 
 This project hosts the public marketing, privacy, and support pages for Pocket Squeeze.
 
-- Keep product, purchase, compatibility, and privacy claims consistent with `../pocket-squeeze-ios/docs/README.md` and its current source code.
+- Keep product, purchase, compatibility, and privacy claims consistent with `../../apps/pocket-squeeze-ios/docs/README.md` and its current source code.
 - Do not claim pressure sensing, medical outcomes, Android support, accounts, cloud sync, subscriptions, advertising, analytics, or tracking.
 - Keep `/privacy/` and `/support/` publicly accessible over HTTPS without login.
 - Never copy publisher names, email addresses, domains, analytics IDs, or legal text from another product. Confirm them from Pocket Squeeze release facts.
